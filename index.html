@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>عرض المنتج والوقت والطقس</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f8fafc;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 18px;
+      box-sizing: border-box;
+      display: grid;
+      gap: 14px;
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #0f172a;
+      display: block;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .desc {
+      margin: 4px 0 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .label {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .sub {
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+    .settings {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    select, button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover, select:hover {
+      border-color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <img class="product-img" src="./product.jpg" alt="صورة المنتج" />
+
+    <div>
+      <h1>اسم المنتج</h1>
+      <p class="desc">وصف مختصر للمنتج وطريقة استخدامه أو أبرز ميزاته.</p>
+    </div>
+
+    <section class="stats">
+      <div class="box">
+        <div class="label">الوقت الآن</div>
+        <div class="value" id="clock">--:--</div>
+        <div class="sub" id="today">---</div>
+      </div>
+
+      <div class="box">
+        <div class="label" id="cityLabel">الطقس - الدمام</div>
+        <div class="value" id="temp">--°</div>
+        <div class="sub" id="weatherState">جارٍ التحميل...</div>
+      </div>
+    </section>
+
+    <section class="settings">
+      <div class="row">
+        <label for="hourFormat">نظام الوقت</label>
+        <select id="hourFormat">
+          <option value="12">12 ساعة</option>
+          <option value="24">24 ساعة</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="tempUnit">وحدة الحرارة</label>
+        <select id="tempUnit">
+          <option value="C">مئوية (°C)</option>
+          <option value="F">فهرنهايت (°F)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="citySelect">المدينة</label>
+        <select id="citySelect">
+          <option value="26.4207,50.0888,الدمام">الدمام</option>
+          <option value="26.2172,50.1971,الخبر">الخبر</option>
+          <option value="24.7136,46.6753,الرياض">الرياض</option>
+          <option value="21.4858,39.1925,جدة">جدة</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <button type="button" id="gpsBtn">استخدام موقعي الحالي</button>
+        <button type="button" id="refreshBtn">تحديث الطقس</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const prefs = JSON.parse(localStorage.getItem("app_prefs") || "{}");
+    const state = {
+      hourFormat: prefs.hourFormat || "12",
+      tempUnit: prefs.tempUnit || "C",
+      city: prefs.city || "26.4207,50.0888,الدمام"
+    };
+
+    const hourFormatEl = document.getElementById("hourFormat");
+    const tempUnitEl = document.getElementById("tempUnit");
+    const citySelectEl = document.getElementById("citySelect");
+    const clockEl = document.getElementById("clock");
+    const todayEl = document.getElementById("today");
+    const cityLabelEl = document.getElementById("cityLabel");
+    const tempEl = document.getElementById("temp");
+    const weatherStateEl = document.getElementById("weatherState");
+
+    hourFormatEl.value = state.hourFormat;
+    tempUnitEl.value = state.tempUnit;
+    if ([...citySelectEl.options].some((o) => o.value === state.city)) {
+      citySelectEl.value = state.city;
+    }
+
+    function savePrefs() {
+      localStorage.setItem("app_prefs", JSON.stringify(state));
+    }
+
+    function updateClock() {
+      const now = new Date();
+      clockEl.textContent = new Intl.DateTimeFormat("ar-SA", {
+        timeZone: "Asia/Riyadh",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: state.hourFormat === "12"
+      }).format(now);
+
+      todayEl.textContent = new Intl.DateTimeFormat("ar-SA", {
+        timeZone: "Asia/Riyadh",
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      }).format(now);
+    }
+
+    function describeCode(code) {
+      if (code === 0) return "سماء صافية";
+      if (code <= 3) return "غائم جزئيًا";
+      if (code === 45 || code === 48) return "ضباب";
+      if (code >= 51 && code <= 67) return "أمطار خفيفة إلى متوسطة";
+      if (code >= 80 && code <= 82) return "زخات مطر";
+      if (code >= 95) return "عاصفة رعدية";
+      return "طقس متقلب";
+    }
+
+    function formatTemp(celsius) {
+      if (state.tempUnit === "F") {
+        return `${Math.round((celsius * 9) / 5 + 32)}°F`;
+      }
+      return `${Math.round(celsius)}°C`;
+    }
+
+    async function loadWeather() {
+      const [lat, lon, cityName] = state.city.split(",");
+      cityLabelEl.textContent = `الطقس - ${cityName}`;
+      weatherStateEl.textContent = "جارٍ التحديث...";
+
+      try {
+        const url = `https://open-meteo.com{lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("fetch_failed");
+        const data = await res.json();
+        const current = data.current;
+
+        localStorage.setItem("last_weather", JSON.stringify({
+          cityName,
+          tempC: current.temperature_2m,
+          humidity: current.relative_humidity_2m,
+          code: current.weather_code
+        }));
+
+        tempEl.textContent = formatTemp(current.temperature_2m);
+        weatherStateEl.textContent = `${describeCode(current.weather_code)} • رطوبة ${current.relative_humidity_2m}%`;
+      } catch {
+        const cached = JSON.parse(localStorage.getItem("last_weather") || "null");
+        if (cached) {
+          cityLabelEl.textContent = `الطقس - ${cached.cityName}`;
+          tempEl.textContent = formatTemp(cached.tempC);
+          weatherStateEl.textContent = `${describeCode(cached.code)} (آخر قراءة محفوظة)`;
+        } else {
+          weatherStateEl.textContent = "تعذّر جلب الطقس حاليًا";
+        }
+      }
+    }
+
+    hourFormatEl.addEventListener("change", () => {
+      state.hourFormat = hourFormatEl.value;
+      savePrefs();
+      updateClock();
+    });
+
+    tempUnitEl.addEventListener("change", () => {
+      state.tempUnit = tempUnitEl.value;
+      savePrefs();
+      const cached = JSON.parse(localStorage.getItem("last_weather") || "null");
+      if (cached) tempEl.textContent = formatTemp(cached.tempC);
+    });
+
+    citySelectEl.addEventListener("change", () => {
+      state.city = citySelectEl.value;
+      savePrefs();
+      loadWeather();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadWeather);
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        weatherStateEl.textContent = "المتصفح لا يدعم تحديد الموقع";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.city = `${pos.coords.latitude.toFixed(4)},${pos.coords.longitude.toFixed(4)},موقعي`;
+          savePrefs();
+          loadWeather();
+        },
+        () => {
+          weatherStateEl.textContent = "لم يُسمح بالوصول للموقع";
+        }
+      );
+    });
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    loadWeather();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</body>
+</html>
