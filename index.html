@@ -115,7 +115,7 @@
 
     <section class="stats">
       <div class="box">
-        <div class="label">الوقت الآن</div>
+        <div class="label" id="clockLabel">الوقت - الدمام</div>
         <div class="value" id="clock">--:--</div>
         <div class="sub" id="today">---</div>
       </div>
@@ -147,10 +147,11 @@
       <div class="row">
         <label for="citySelect">المدينة</label>
         <select id="citySelect">
-          <option value="26.4207,50.0888,الدمام">الدمام</option>
-          <option value="26.2172,50.1971,الخبر">الخبر</option>
-          <option value="24.7136,46.6753,الرياض">الرياض</option>
-          <option value="21.4858,39.1925,جدة">جدة</option>
+          <option value="26.4207,50.0888,الدمام,Asia/Riyadh">الدمام</option>
+          <option value="30.0444,31.2357,القاهرة,Africa/Cairo">القاهرة</option>
+          <option value="26.2172,50.1971,الخبر,Asia/Riyadh">الخبر</option>
+          <option value="24.7136,46.6753,الرياض,Asia/Riyadh">الرياض</option>
+          <option value="21.4858,39.1925,جدة,Asia/Riyadh">جدة</option>
         </select>
       </div>
 
@@ -162,16 +163,20 @@
   </main>
 
   <script>
+    const DEFAULT_CITY = "26.4207,50.0888,الدمام,Asia/Riyadh";
     const prefs = JSON.parse(localStorage.getItem("app_prefs") || "{}");
+    const savedCity = prefs.city && prefs.city.split(",").length === 4 ? prefs.city : DEFAULT_CITY;
+
     const state = {
       hourFormat: prefs.hourFormat || "12",
       tempUnit: prefs.tempUnit || "C",
-      city: prefs.city || "26.4207,50.0888,الدمام"
+      city: savedCity
     };
 
     const hourFormatEl = document.getElementById("hourFormat");
     const tempUnitEl = document.getElementById("tempUnit");
     const citySelectEl = document.getElementById("citySelect");
+    const clockLabelEl = document.getElementById("clockLabel");
     const clockEl = document.getElementById("clock");
     const todayEl = document.getElementById("today");
     const cityLabelEl = document.getElementById("cityLabel");
@@ -184,14 +189,31 @@
       citySelectEl.value = state.city;
     }
 
+    function getCityParts() {
+      const parts = state.city.split(",");
+      return {
+        lat: parts[0],
+        lon: parts[1],
+        cityName: parts[2] || "الدمام",
+        timeZone: parts[3] || "auto"
+      };
+    }
+
     function savePrefs() {
       localStorage.setItem("app_prefs", JSON.stringify(state));
     }
 
     function updateClock() {
+      const { cityName, timeZone } = getCityParts();
       const now = new Date();
+      const resolvedZone =
+        timeZone === "auto"
+          ? Intl.DateTimeFormat().resolvedOptions().timeZone
+          : timeZone;
+
+      clockLabelEl.textContent = `الوقت - ${cityName}`;
       clockEl.textContent = new Intl.DateTimeFormat("ar-SA", {
-        timeZone: "Asia/Riyadh",
+        timeZone: resolvedZone,
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -199,7 +221,7 @@
       }).format(now);
 
       todayEl.textContent = new Intl.DateTimeFormat("ar-SA", {
-        timeZone: "Asia/Riyadh",
+        timeZone: resolvedZone,
         weekday: "long",
         day: "numeric",
         month: "long"
@@ -224,7 +246,7 @@
     }
 
     async function loadWeather() {
-      const [lat, lon, cityName] = state.city.split(",");
+      const { lat, lon, cityName } = getCityParts();
       cityLabelEl.textContent = `الطقس - ${cityName}`;
       weatherStateEl.textContent = "جارٍ التحديث...";
 
@@ -234,6 +256,12 @@
         if (!res.ok) throw new Error("fetch_failed");
         const data = await res.json();
         const current = data.current;
+
+        if (data.timezone && state.city.endsWith(",auto")) {
+          state.city = `${lat},${lon},${cityName},${data.timezone}`;
+          savePrefs();
+          updateClock();
+        }
 
         localStorage.setItem("last_weather", JSON.stringify({
           cityName,
@@ -272,6 +300,7 @@
     citySelectEl.addEventListener("change", () => {
       state.city = citySelectEl.value;
       savePrefs();
+      updateClock();
       loadWeather();
     });
 
@@ -284,8 +313,9 @@
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          state.city = `${pos.coords.latitude.toFixed(4)},${pos.coords.longitude.toFixed(4)},موقعي`;
+          state.city = `${pos.coords.latitude.toFixed(4)},${pos.coords.longitude.toFixed(4)},موقعي,auto`;
           savePrefs();
+          updateClock();
           loadWeather();
         },
         () => {
