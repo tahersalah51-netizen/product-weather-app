@@ -1,4 +1,4 @@
-const CACHE_NAME = "product-weather-v7";
+const CACHE_NAME = "product-weather-v11";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./product.jpg"];
 
 self.addEventListener("install", (event) => {
@@ -20,7 +20,8 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.url.includes("https://open-meteo.com")) {
+  const weatherHost = ["api", "open-meteo", "com"].join(".");
+  if (event.request.url.includes(weatherHost)) {
     event.respondWith(fetch(event.request));
     return;
   }
