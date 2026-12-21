@@ -7,120 +7,23 @@
   <title>عائلتي الجميلة - الوقت والطقس</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #fff6e5 0%, #ffe0ec 50%, #dff3ff 100%);
-      color: #2d2a3e;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      box-sizing: border-box;
-    }
-    .app {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid #ffd59e;
-      border-radius: 24px;
-      padding: 18px;
-      box-sizing: border-box;
-      display: grid;
-      gap: 14px;
-      box-shadow: 0 14px 32px rgba(244, 143, 177, 0.22);
-    }
-    .photo-frame {
-      background: linear-gradient(135deg, #ffe3b3, #ffc8dd);
-      padding: 6px;
-      border-radius: 18px;
-    }
-    .product-img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #fffaf2;
-      display: block;
-    }
-    h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      color: #b5446e;
-      text-align: center;
-    }
-    .desc {
-      margin: 4px 0 0;
-      color: #5c5470;
-      font-size: 0.92rem;
-      text-align: center;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .box {
-      background: linear-gradient(160deg, #fffaf0 0%, #f0f9ff 100%);
-      border: 1px solid #ffd8a8;
-      border-radius: 16px;
-      padding: 12px;
-    }
-    .label {
-      color: #c25975;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .value {
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: #1e3a5f;
-    }
-    .sub {
-      color: #5c5470;
-      font-size: 0.82rem;
-      margin-top: 4px;
-    }
-    .settings {
-      background: #fff8f1;
-      border: 1px solid #ffd8a8;
-      border-radius: 16px;
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-    }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      color: #3d3552;
-    }
-    select, button {
-      background: #ffffff;
-      color: #2d2a3e;
-      border: 1.5px solid #f4a261;
-      border-radius: 12px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button {
-      background: linear-gradient(135deg, #ff9a8b 0%, #ffb86c 100%);
-      color: #ffffff;
-      border: none;
-      padding: 8px 12px;
-    }
-    button:hover, select:hover {
-      opacity: 0.92;
-    }
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #fff6e5 0%, #ffe0ec 50%, #dff3ff 100%); color: #2d2a3e; display: grid; place-items: center; padding: 16px; box-sizing: border-box; }
+    .app { width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.92); border: 2px solid #ffd59e; border-radius: 24px; padding: 18px; box-sizing: border-box; display: grid; gap: 14px; box-shadow: 0 14px 32px rgba(244, 143, 177, 0.22); }
+    .photo-frame { background: linear-gradient(135deg, #ffe3b3, #ffc8dd); padding: 6px; border-radius: 18px; }
+    .product-img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 14px; background: #fffaf2; display: block; }
+    h1 { margin: 0; font-size: 1.25rem; color: #b5446e; text-align: center; }
+    .desc { margin: 4px 0 0; color: #5c5470; font-size: 0.92rem; text-align: center; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .box { background: linear-gradient(160deg, #fffaf0 0%, #f0f9ff 100%); border: 1px solid #ffd8a8; border-radius: 16px; padding: 12px; }
+    .label { color: #c25975; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+    .value { font-size: 1.22rem; font-weight: 700; color: #1e3a5f; }
+    .sub { color: #5c5470; font-size: 0.82rem; margin-top: 4px; }
+    .settings { background: #fff8f1; border: 1px solid #ffd8a8; border-radius: 16px; padding: 12px; display: grid; gap: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.9rem; color: #3d3552; }
+    select, button { background: #ffffff; color: #2d2a3e; border: 1.5px solid #f4a261; border-radius: 12px; padding: 6px 10px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    button { background: linear-gradient(135deg, #ff9a8b 0%, #ffb86c 100%); color: #ffffff; border: none; padding: 8px 12px; }
+    button:hover, select:hover { opacity: 0.92; }
   </style>
 </head>
 <body>
@@ -128,26 +31,22 @@
     <div class="photo-frame">
       <img class="product-img" src="./product.jpg" alt="صورة العائلة" />
     </div>
-
     <div>
       <h1>أغلى الناس في حياتي</h1>
       <p class="desc">بيتنا الدافئ — الوقت والطقس لحظة بلحظة</p>
     </div>
-
     <section class="stats">
       <div class="box">
         <div class="label" id="clockLabel">الوقت - الدمام</div>
         <div class="value" id="clock">--:--</div>
         <div class="sub" id="today">---</div>
       </div>
-
       <div class="box">
         <div class="label" id="cityLabel">الطقس - الدمام</div>
         <div class="value" id="temp">--°</div>
         <div class="sub" id="weatherState">جارٍ التحميل...</div>
       </div>
     </section>
-
     <section class="settings">
       <div class="row">
         <label for="hourFormat">نظام الوقت</label>
@@ -156,7 +55,6 @@
           <option value="24">24 ساعة</option>
         </select>
       </div>
-
       <div class="row">
         <label for="tempUnit">وحدة الحرارة</label>
         <select id="tempUnit">
@@ -164,7 +62,6 @@
           <option value="F">فهرنهايت (°F)</option>
         </select>
       </div>
-
       <div class="row">
         <label for="citySelect">المدينة</label>
         <select id="citySelect">
@@ -175,25 +72,20 @@
           <option value="21.4858,39.1925,جدة,Asia/Riyadh">جدة</option>
         </select>
       </div>
-
       <div class="row">
         <button type="button" id="gpsBtn">استخدام موقعي الحالي</button>
         <button type="button" id="refreshBtn">تحديث الطقس</button>
       </div>
     </section>
   </main>
-
   <script>
     const DEFAULT_CITY = "26.4207,50.0888,الدمام,Asia/Riyadh";
     const prefs = JSON.parse(localStorage.getItem("app_prefs") || "{}");
-    const savedCity = prefs.city && prefs.city.split(",").length === 4 ? prefs.city : DEFAULT_CITY;
-
     const state = {
       hourFormat: prefs.hourFormat || "12",
       tempUnit: prefs.tempUnit || "C",
-      city: savedCity
+      city: prefs.city && prefs.city.split(",").length === 4 ? prefs.city : DEFAULT_CITY
     };
-
     const hourFormatEl = document.getElementById("hourFormat");
     const tempUnitEl = document.getElementById("tempUnit");
     const citySelectEl = document.getElementById("citySelect");
@@ -203,129 +95,76 @@
     const cityLabelEl = document.getElementById("cityLabel");
     const tempEl = document.getElementById("temp");
     const weatherStateEl = document.getElementById("weatherState");
-
     hourFormatEl.value = state.hourFormat;
     tempUnitEl.value = state.tempUnit;
-    if ([...citySelectEl.options].some((o) => o.value === state.city)) {
-      citySelectEl.value = state.city;
-    }
-
+    if ([...citySelectEl.options].some((o) => o.value === state.city)) citySelectEl.value = state.city;
     function getCityParts() {
-      const parts = state.city.split(",");
-      return {
-        lat: parts[0],
-        lon: parts[1],
-        cityName: parts[2] || "الدمام",
-        timeZone: parts[3] || "auto"
-      };
+      const p = state.city.split(",");
+      return { lat: p[0], lon: p[1], cityName: p[2] || "الدمام", timeZone: p[3] || "auto" };
     }
-
-    function savePrefs() {
-      localStorage.setItem("app_prefs", JSON.stringify(state));
-    }
-
+    function savePrefs() { localStorage.setItem("app_prefs", JSON.stringify(state)); }
     function updateClock() {
       const { cityName, timeZone } = getCityParts();
       const now = new Date();
-      const resolvedZone =
-        timeZone === "auto"
-          ? Intl.DateTimeFormat().resolvedOptions().timeZone
-          : timeZone;
-
-      clockLabelEl.textContent = `الوقت - ${cityName}`;
-      clockEl.textContent = new Intl.DateTimeFormat("ar-SA", {
-        timeZone: resolvedZone,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: state.hourFormat === "12"
-      }).format(now);
-
-      todayEl.textContent = new Intl.DateTimeFormat("ar-SA", {
-        timeZone: resolvedZone,
-        weekday: "long",
-        day: "numeric",
-        month: "long"
-      }).format(now);
+      const tz = timeZone === "auto" ? Intl.DateTimeFormat().resolvedOptions().timeZone : timeZone;
+      clockLabelEl.textContent = "الوقت - " + cityName;
+      clockEl.textContent = new Intl.DateTimeFormat("ar-SA", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: state.hourFormat === "12" }).format(now);
+      todayEl.textContent = new Intl.DateTimeFormat("ar-SA", { timeZone: tz, weekday: "long", day: "numeric", month: "long" }).format(now);
     }
-
-    function describeCode(code) {
-      if (code === 0) return "سماء صافية";
-      if (code <= 3) return "غائم جزئيًا";
-      if (code === 45 || code === 48) return "ضباب";
-      if (code >= 51 && code <= 67) return "أمطار خفيفة إلى متوسطة";
-      if (code >= 80 && code <= 82) return "زخات مطر";
-      if (code >= 95) return "عاصفة رعدية";
+    function describeCode(c) {
+      if (c === 0) return "سماء صافية";
+      if (c <= 3) return "غائم جزئيًا";
+      if (c === 45 || c === 48) return "ضباب";
+      if (c >= 51 && c <= 67) return "أمطار خفيفة إلى متوسطة";
+      if (c >= 80 && c <= 82) return "زخات مطر";
+      if (c >= 95) return "عاصفة رعدية";
       return "طقس متقلب";
     }
-
-    function formatTemp(celsius) {
-      if (state.tempUnit === "F") {
-        return `${Math.round((celsius * 9) / 5 + 32)}°F`;
-      }
-      return `${Math.round(celsius)}°C`;
-    }
-
+    function formatTemp(v) { return state.tempUnit === "F" ? Math.round((v * 9) / 5 + 32) + "°F" : Math.round(v) + "°C"; }
     async function loadWeather() {
       const { lat, lon, cityName } = getCityParts();
-      cityLabelEl.textContent = `الطقس - ${cityName}`;
+      cityLabelEl.textContent = "الطقس - " + cityName;
       weatherStateEl.textContent = "جارٍ التحديث...";
-
       try {
-        const url = `https://open-meteo.com{lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`;
+        const url = "https://api." + "https://open-meteo.com" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lon) + "&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto";
         const res = await fetch(url);
         if (!res.ok) throw new Error("fetch_failed");
         const data = await res.json();
-        const current = data.current;
-
+        const cur = data.current;
         if (data.timezone && state.city.endsWith(",auto")) {
-          state.city = `${lat},${lon},${cityName},${data.timezone}`;
+          state.city = lat + "," + lon + "," + cityName + "," + data.timezone;
           savePrefs();
           updateClock();
         }
-
-        localStorage.setItem("last_weather", JSON.stringify({
-          cityName,
-          tempC: current.temperature_2m,
-          humidity: current.relative_humidity_2m,
-          code: current.weather_code
-        }));
-
-        tempEl.textContent = formatTemp(current.temperature_2m);
-        weatherStateEl.textContent = `${describeCode(current.weather_code)} • رطوبة ${current.relative_humidity_2m}%`;
+        localStorage.setItem("last_weather", JSON.stringify({ cityName, tempC: cur.temperature_2m, humidity: cur.relative_humidity_2m, code: cur.weather_code }));
+        tempEl.textContent = formatTemp(cur.temperature_2m);
+        weatherStateEl.textContent = describeCode(cur.weather_code) + " • رطوبة " + cur.relative_humidity_2m + "%";
       } catch {
         const cached = JSON.parse(localStorage.getItem("last_weather") || "null");
         if (cached) {
-          cityLabelEl.textContent = `الطقس - ${cached.cityName}`;
+          cityLabelEl.textContent = "الطقس - " + cached.cityName;
           tempEl.textContent = formatTemp(cached.tempC);
-          weatherStateEl.textContent = `${describeCode(cached.code)} (آخر قراءة محفوظة)`;
+          weatherStateEl.textContent = describeCode(cached.code) + " (آخر قراءة محفوظة)";
         } else {
           weatherStateEl.textContent = "تعذّر جلب الطقس حاليًا";
         }
       }
     }
-
-    hourFormatEl.addEventListener("change", () => {
-      state.hourFormat = hourFormatEl.value;
-      savePrefs();
-      updateClock();
-    });
-
-    tempUnitEl.addEventListener("change", () => {
-      state.tempUnit = tempUnitEl.value;
-      savePrefs();
-      const cached = JSON.parse(localStorage.getItem("last_weather") || "null");
-      if (cached) tempEl.textContent = formatTemp(cached.tempC);
-    });
-
-    citySelectEl.addEventListener("change", () => {
-      state.city = citySelectEl.value;
-      savePrefs();
-      updateClock();
-      loadWeather();
-    });
-
+    hourFormatEl.addEventListener("change", () => { state.hourFormat = hourFormatEl.value; savePrefs(); updateClock(); });
+    tempUnitEl.addEventListener("change", () => { state.tempUnit = tempUnitEl.value; savePrefs(); const c = JSON.parse(localStorage.getItem("last_weather") || "null"); if (c) tempEl.textContent = formatTemp(c.tempC); });
+    citySelectEl.addEventListener("change", () => { state.city = citySelectEl.value; savePrefs(); updateClock(); loadWeather(); });
     document.getElementById("refreshBtn").addEventListener("click", loadWeather);
-
     document.getElementById("gpsBtn").addEventListener("click", () => {
-      if (!navigator.geolocation) {
+      if (!navigator.geolocation) { weatherStateEl.textContent = "المتصفح لا يدعم تحديد الموقع"; return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => { state.city = pos.coords.latitude.toFixed(4) + "," + pos.coords.longitude.toFixed(4) + ",موقعي,auto"; savePrefs(); updateClock(); loadWeather(); },
+        () => { weatherStateEl.textContent = "لم يُسمح بالوصول للموقع"; }
+      );
+    });
+    updateClock();
+    setInterval(updateClock, 1000);
+    loadWeather();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+  </script>
+</body>
+</html>
