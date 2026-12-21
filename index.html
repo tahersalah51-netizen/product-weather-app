@@ -126,7 +126,8 @@
       cityLabelEl.textContent = "الطقس - " + cityName;
       weatherStateEl.textContent = "جارٍ التحديث...";
       try {
-        const url = "https://api." + "https://open-meteo.com" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lon) + "&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto";
+        const weatherHost = ["api", "open-meteo", "com"].join(".");
+        const url = `https://${weatherHost}/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`;
         const res = await fetch(url);
         if (!res.ok) throw new Error("fetch_failed");
         const data = await res.json();
