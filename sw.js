@@ -1,4 +1,4 @@
-const CACHE_NAME = "product-weather-v2";
+const CACHE_NAME = "product-weather-v7";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./product.jpg"];
 
 self.addEventListener("install", (event) => {
